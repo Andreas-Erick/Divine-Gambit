@@ -1,4 +1,9 @@
-<p align="center"><img src="docs/screenshots/icon.png" width="128" alt="The app icon: a knight leaping out of a portal, gold above and burning below, with a teal timeline branching behind it and flames beneath"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.png">
+    <img src="docs/brand/logo-light.png" width="296" alt="Divine Gambit: the app icon, a pawn shaped like an hourglass, gold above and burning below, under a halo">
+  </picture>
+</p>
 
 # Divine Gambit (Android)
 
@@ -466,7 +471,8 @@ on your computer for debug builds, see [relay/README.md](relay/README.md).
 | `engine/` | Game rules: multiverse state, move generation, turn search, check and checkmate, computer player, variants, puzzles, session and undo logic, Inferno trial progress, and online game events and their delivery. Unit-tested. |
 | `app/` | Android app: Compose UI that draws the multiverse, handles navigation and taps, runs the computer on a background thread, connects online games to the relay, and talks to language models (Gemini, LM Studio/Ollama, or LiteRT-LM on the phone). |
 | `docs/adr/` | Architecture decision records: what was decided, and why. |
-| `docs/icon/` | The script that draws the launcher icon. |
+| `docs/icon/` | The scripts that draw the launcher icon and the logos. |
+| `docs/brand/` | The icon, the logo at the top of this README, and the card GitHub shows when the repository is shared. |
 | `relay/` | Cloudflare Worker that online games meet through: it keeps each game's turns in order and passes them between the two phones. |
 | `docs/screenshots/` | The screenshots in this README. |
 
@@ -496,7 +502,6 @@ The code is released under the [MIT License](LICENSE). Also in the app, with the
 `app/src/main/assets/licenses/`:
 
 * the Lora typeface (SIL Open Font License);
-* the knight in the launcher icon, from Noto Sans Symbols 2 (SIL Open Font License);
 * Google's [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) runtime for on-device models
   (Apache License 2.0, with its third-party notices), and [OkHttp](https://square.github.io/okhttp/)
   (Apache License 2.0).
