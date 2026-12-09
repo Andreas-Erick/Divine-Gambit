@@ -18,7 +18,6 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -233,7 +232,7 @@ private fun ModelChoice(
             onList()
         }, enabled = enabled && !loading) {
             if (loading) {
-                CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp, color = Palette.accent)
+                Hourglass(size = 14.dp)
                 Spacer(Modifier.width(8.dp))
             }
             Text(if (loading) "Loading…" else "Choose")

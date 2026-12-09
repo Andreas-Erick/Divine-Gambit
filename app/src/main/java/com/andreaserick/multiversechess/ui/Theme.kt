@@ -164,13 +164,26 @@ private fun scheme(h: Float) = darkColorScheme(
     onSurface = Palette.ink,
     surfaceVariant = lerp(Color(0xFF262B54), Color(0xFF3A1A15), h),
     onSurfaceVariant = Palette.inkSoft,
+    // Every container step is drawn from the night (or the fire), so no sheet, menu or tooltip
+    // falls back to Material's own grey-violet.
+    surfaceContainerLowest = Palette.background,
+    surfaceContainerLow = Palette.floor,
+    surfaceContainer = Palette.card,
     surfaceContainerHigh = Palette.card,
     surfaceContainerHighest = lerp(Color(0xFF282D57), Color(0xFF3D1B16), h),
-    surfaceContainer = Palette.card,
+    surfaceDim = Palette.background,
+    surfaceBright = lerp(Color(0xFF2C3160), Color(0xFF4A1F18), h),
+    surfaceTint = Palette.accent,
+    // Tooltips: ivory ink on the night, inverted.
+    inverseSurface = Palette.ink,
+    inverseOnSurface = Palette.background,
+    inversePrimary = lerp(Color(0xFF7A5A12), Color(0xFF9A3A10), h),
+    scrim = Palette.slab,
     outline = Palette.presentEdge,
     outlineVariant = lerp(Color(0xFF2C3160), Color(0xFF4A1F18), h),
-    error = Color(0xFFFF8A80),
-    onError = Color(0xFF3B0A0A),
+    // Errors take the board's red for a threat, so the app has one red, not two.
+    error = Palette.threat,
+    onError = Palette.onThreat,
 )
 
 private val shapes = Shapes(

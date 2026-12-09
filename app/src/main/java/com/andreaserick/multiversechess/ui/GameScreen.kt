@@ -37,7 +37,6 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -374,23 +373,25 @@ fun GameScreen(
         // Below the tools: zoom out to the whole multiverse, or keep only the selected piece's
         // timeline (History) or moment (Parallel).
         // Placed under the top bar as it is measured, so a title in large text never runs into it.
-        Column(
+        // The three are one rail, since they are three ways of looking at the same multiverse,
+        // apart from the tools above that act on the game.
+        ToolRail(
             Modifier
                 .align(Alignment.TopEnd)
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                 .padding(end = 12.dp)
                 .offset { IntOffset(0, (topBarHeight - 28.dp.roundToPx() + 12.dp.roundToPx()).coerceAtLeast(0)) },
-            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            RoundIconButton(OverviewIcon, "Show the whole multiverse", {
+            RailButton(OverviewIcon, "Show the whole multiverse", {
                 slice = null
                 scope.launch { camera.frame(state.overviewArea()) }
             })
+            RailDivider()
             for ((view, icon, label) in listOf(
                 Triple(SliceView.HISTORY, HistoryIcon, "History view: this timeline through time"),
                 Triple(SliceView.PARALLEL, ParallelIcon, "Parallel view: this moment across timelines"),
             )) {
-                RoundIconButton(icon, label, {
+                RailButton(icon, label, {
                     // Leaving History view spreads the boards out again: stay on the same board.
                     if (slice == SliceView.HISTORY && view == SliceView.HISTORY) {
                         scope.launch { camera.focus(Layout.boardRect(anchor.l, anchor.t)) }
@@ -592,7 +593,7 @@ private fun StatusLine(session: GameSession, thinking: Boolean, online: OnlineSt
     val side = state.sideToMove
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (thinking) {
-            CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = Palette.accent)
+            Hourglass(size = 16.dp)
         } else {
             SideDisc(side)
         }
@@ -600,6 +601,24 @@ private fun StatusLine(session: GameSession, thinking: Boolean, online: OnlineSt
         Column(Modifier.weight(1f)) {
             Text(headline(session, thinking, online, aiName), style = MaterialTheme.typography.titleMedium)
             Text(detail(session, online.names()), style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = TABULAR_NUMS), color = Palette.inkSoft)
+        }
+        // A long wait (a language model on the phone can take a minute) counts its seconds, so
+        // the player can see it is still going rather than wonder whether it has stuck.
+        var waited by remember { mutableIntStateOf(0) }
+        LaunchedEffect(thinking) {
+            waited = 0
+            while (thinking) {
+                delay(1000)
+                waited++
+            }
+        }
+        if (thinking && waited >= 2) {
+            Text(
+                "$waited s",
+                style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = TABULAR_NUMS),
+                color = Palette.inkSoft,
+                modifier = Modifier.padding(start = 8.dp),
+            )
         }
         if (session.outcome == Outcome.Ongoing && state.threats().isNotEmpty()) {
             Text(
