@@ -36,8 +36,8 @@ android {
         applicationId = "com.andreaserick.multiversechess"
         minSdk = 24
         targetSdk = 37
-        versionCode = 17
-        versionName = "1.10.0"
+        versionCode = 18
+        versionName = "1.11.0"
         relay(relayUrl)
     }
 
