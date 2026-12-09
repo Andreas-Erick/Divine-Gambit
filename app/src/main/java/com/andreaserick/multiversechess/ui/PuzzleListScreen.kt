@@ -27,7 +27,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -161,7 +160,7 @@ private fun GenerateCard(builtInLeft: Int, canGenerate: Boolean, generating: Boo
             )
             PrimaryPill(onClick = onGenerate, enabled = canGenerate && !generating, modifier = Modifier.fillMaxWidth()) {
                 if (generating) {
-                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = Palette.onAccent)
+                    Hourglass(size = 16.dp, color = Palette.onAccent)
                     Spacer(Modifier.width(10.dp))
                     Text("Making a puzzle…")
                 } else {
@@ -219,7 +218,7 @@ private fun AiPuzzleCard(
             )
             PrimaryPill(onClick = { onDesign(theme.ifBlank { null }) }, enabled = designing == null, modifier = Modifier.fillMaxWidth()) {
                 if (designing != null) {
-                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = Palette.onAccent)
+                    Hourglass(size = 16.dp, color = Palette.onAccent)
                     Spacer(Modifier.width(10.dp))
                     Text("Designing…")
                 } else {

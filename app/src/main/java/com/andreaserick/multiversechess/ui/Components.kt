@@ -16,11 +16,16 @@ import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -46,6 +51,8 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.Dp
@@ -96,10 +103,12 @@ fun PrimaryPill(
         enabled = enabled,
         shape = PillShape,
         contentPadding = PillPadding,
+        // Disabled, it stays a gold pill gone dim, opaque, rather than a see-through gold that
+        // reads as grey over the card; its label keeps enough contrast to say what it will do.
         colors = ButtonDefaults.buttonColors(
             containerColor = Palette.accent,
-            disabledContainerColor = Palette.accent.copy(alpha = 0.22f),
-            disabledContentColor = Palette.ink.copy(alpha = 0.45f),
+            disabledContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            disabledContentColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.62f),
         ),
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp, pressedElevation = 0.dp),
         interactionSource = interaction,
@@ -180,6 +189,69 @@ fun RoundIconButton(
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(icon, contentDescription, tint = tint)
+            }
+        }
+    }
+}
+
+private val RailShape = RoundedCornerShape(24.dp)
+
+/**
+ * A column of tools joined in one capsule, for controls that belong together (the ways of viewing
+ * the multiverse), so they read as one choice rather than a stack of separate buttons.
+ */
+@Composable
+fun ToolRail(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        modifier = modifier.width(48.dp).shadow(3.dp, RailShape),
+        shape = RailShape,
+        color = Palette.card,
+        border = controlBorder,
+    ) {
+        Column(
+            Modifier.padding(vertical = 4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            content = content,
+        )
+    }
+}
+
+/** A faint line between groups in a [ToolRail]. */
+@Composable
+fun RailDivider() {
+    Box(Modifier.width(22.dp).height(1.dp).background(Palette.cardEdge))
+}
+
+/**
+ * One tool in a [ToolRail]. [selected] is null for an action, and true or false for a view that
+ * can be turned on and off: on, it fills with gold.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun RailButton(icon: ImageVector, contentDescription: String, onClick: () -> Unit, selected: Boolean? = null) {
+    val on = selected == true
+    val tint = if (on) Palette.onAccent else Palette.ink
+    val interaction = remember { MutableInteractionSource() }
+    val focused by interaction.collectIsFocusedAsState()
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Below),
+        tooltip = { PlainTooltip { Text(contentDescription) } },
+        state = rememberTooltipState(),
+    ) {
+        Surface(
+            onClick = onClick,
+            modifier = Modifier
+                .size(40.dp)
+                .then(if (selected != null) Modifier.semantics { this.selected = on } else Modifier),
+            shape = CircleShape,
+            color = if (on) Palette.accent else Color.Transparent,
+            contentColor = tint,
+            border = if (focused) focusRing else null,
+            interactionSource = interaction,
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Icon(icon, contentDescription, tint = tint, modifier = Modifier.size(22.dp))
             }
         }
     }

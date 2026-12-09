@@ -36,7 +36,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -179,7 +178,7 @@ fun InfernoScreen(
             MultiverseView(trial, camera, onTap, Modifier.fillMaxSize().graphicsLayer(), backdrop = {})
         } else {
             Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (active) CircularProgressIndicator(color = Palette.accent)
+                if (active) Hourglass(size = 40.dp)
                 Spacer(Modifier.size(12.dp))
                 Text("Forging a trial…", color = Palette.inkSoft)
             }
@@ -279,7 +278,7 @@ fun InfernoScreen(
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             if (checking) {
-                                CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = Palette.accent)
+                                Hourglass(size = 16.dp)
                                 Spacer(Modifier.width(10.dp))
                             }
                             Column(Modifier.weight(1f)) {
